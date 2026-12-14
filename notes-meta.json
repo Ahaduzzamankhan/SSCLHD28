@@ -1,0 +1,44 @@
+{
+  "comment": "Optional metadata for auto-indexing numbered photos in physics/ and chemistry/. Files are discovered automatically by number (1.jpg, 2.png, ...). Add a range or a per-file item here to give a new photo a date/chapter/title for search — no code edits needed. Photos without metadata still appear on the site with default labels.",
+  "physics": {
+    "ranges": [
+      { "from": 1, "to": 5, "date": "2026-08-21", "chapter": "Chapter 7 · Waves and Sound", "title": "Sound — echo and velocity of sound", "keywords": "echo protidhoni sound velocity temperature wave শব্দ প্রতিধ্বনি তরঙ্গ" },
+      { "from": 6, "to": 6, "date": "2026-09-18", "chapter": "Chapter 6 · Heat", "title": "Iron block in water — calorimetry", "keywords": "heat calorimetry specific heat iron water তাপ" },
+      { "from": 7, "to": 9, "date": "2026-09-19", "chapter": "Chapter 6 · Heat", "title": "Ice and water calorimetry", "keywords": "heat ice water melting Q1 Q2 calorimetry তাপ বরফ" },
+      { "from": 10, "to": 10, "date": "2026-09-24", "chapter": "Chapter 7 · Waves and Sound", "title": "Sound problem (printed) — 340 m/s, 850 Hz", "keywords": "sound printed wave frequency wavelength শব্দ" },
+      { "from": 11, "to": 14, "date": "2026-10-09", "chapter": "Chapter 11 · Current Electricity", "title": "Current, Ohm's law and resistance R = ρL/A", "keywords": "current ohm resistance resistivity conductance চল তড়িৎ ওহম রোধ" },
+      { "from": 15, "to": 15, "date": "2026-10-17", "chapter": "Chapter 11 · Current Electricity", "title": "Parallel resistance 56 Ω and 14 Ω", "keywords": "parallel resistance current চল তড়িৎ সমান্তরাল রোধ" },
+      { "from": 16, "to": 18, "date": "2026-10-21", "chapter": "Chapter 11 · Current Electricity", "title": "Resistance derivation R ∝ L, 1/A", "keywords": "resistance derivation rho current চল তড়িৎ রোধ" },
+      { "from": 19, "to": 19, "date": "2026-10-26", "chapter": "Chapter 10 · Static Electricity", "title": "Electric field, intensity, conductivity (printed Q&A)", "keywords": "static electricity electric field intensity conductivity স্থির তড়িৎ তড়িৎ ক্ষেত্র" },
+      { "from": 20, "to": 21, "date": "2026-10-31", "chapter": "Chapter 10 · Static Electricity", "title": "Charge force problems", "keywords": "static electricity charge force Coulomb স্থির তড়িৎ চার্জ" },
+      { "from": 22, "to": 24, "date": "2026-11-05", "chapter": "Chapter 10 · Static Electricity", "title": "Charge balance Ep = Eq", "keywords": "static electricity charge balance electric field স্থির তড়িৎ" },
+      { "from": 25, "to": 25, "date": "2026-11-27", "chapter": "Chapter 10 · Static Electricity", "title": "FRPB-25 charge problem (board)", "keywords": "static electricity charge board problem FRPB স্থির তড়িৎ বোর্ড" },
+      { "from": 26, "to": 26, "date": "2026-11-28", "chapter": "Chapter 10 · Static Electricity", "title": "Charge force derivation (board)", "keywords": "static electricity charge derivation board স্থির তড়িৎ" },
+      { "from": 27, "to": 29, "date": "2026-12-12", "chapter": "Chapter 2 · Motion", "title": "Motion equations (printed)", "keywords": "motion equations velocity acceleration printed গতি সমীকরণ" },
+      { "from": 30, "to": 31, "date": "2026-12-12", "chapter": "Chapter 1 · Physical Quantities", "title": "Quantities, units and conversions", "keywords": "physical quantities units measurement dimensions conversion ভৌত রাশি একক" },
+      { "from": 32, "to": 32, "date": "2026-12-13", "chapter": "Chapter 2 · Motion", "title": "Motion equations and units (printed)", "keywords": "motion equations printed গতি" },
+      { "from": 33, "to": 38, "date": "2026-12-13", "chapter": "Chapter 2 · Motion", "title": "Projectile and bullet-in-wood problems", "keywords": "projectile motion bullet wood retardation cricket J.B-23 গতি প্রাস" },
+      { "from": 39, "to": 44, "date": "2026-12-14", "chapter": "Chapter 2 · Motion", "title": "Projectile problems R.P-140, R.P-156 (full size)", "keywords": "projectile motion RP cricket kinetic energy গতি প্রাস" }
+    ],
+    "items": {}
+  },
+  "chemistry": {
+    "ranges": [
+      { "from": 1, "to": 2, "date": "2026-09-19", "chapter": "Chapter 7 · Chemical Reactions", "title": "Ions and chemical reactions — NaCl formation", "keywords": "chemical reaction ions NaCl redox electron transfer রাসায়নিক বিক্রিয়া আয়ন" },
+      { "from": 3, "to": 6, "date": "2026-09-26", "chapter": "Chapter 7 · Chemical Reactions", "title": "Oxidation numbers and redox", "keywords": "oxidation number redox K2Cr2O7 SO4 জারণ সংখ্যা বিজারণ" },
+      { "from": 7, "to": 7, "date": "2026-09-29", "chapter": "Chapter 9 · Acid–Base Balance", "title": "KOH + H2SO4 ionic neutralisation", "keywords": "acid base neutralization ionic KOH H2SO4 এসিড ক্ষারক প্রশমন" },
+      { "from": 8, "to": 8, "date": "2026-10-09", "chapter": "Chapter 7 · Chemical Reactions", "title": "Board equations and equilibrium NO2/SO2", "keywords": "board equation equilibrium NO2 SO2 Le Chatelier সাম্য বোর্ড প্রশ্ন" },
+      { "from": 9, "to": 9, "date": "2026-10-16", "chapter": "Chapter 7 · Chemical Reactions", "title": "Displacement and precipitation reactions", "keywords": "displacement precipitation Zn CuSO4 MgO বিস্থাপন বিক্রিয়া" },
+      { "from": 10, "to": 10, "date": "2026-10-25", "chapter": "Chapter 9 · Acid–Base Balance", "title": "Superacid vs superbase infographic", "keywords": "superacid superbase HSbF6 strong acid base এসিড ক্ষারক" },
+      { "from": 11, "to": 11, "date": "2026-10-25", "chapter": "Chapter 6 · Mole Concept", "title": "Balancing equations 16–20 (typed)", "keywords": "balancing equation KMnO4 typed সমতাকরণ সমীকরণ" },
+      { "from": 12, "to": 12, "date": "2026-11-05", "chapter": "Chapter 11 · Fossils / Organic", "title": "Methane chlorination ΔH", "keywords": "organic methane chlorination bond energy ΔH জৈব মিথেন" },
+      { "from": 13, "to": 13, "date": "2026-11-06", "chapter": "Chapter 8 · Chemistry and Energy", "title": "Combustion ΔH — bond energies CH4", "keywords": "chemistry energy combustion bond energy enthalpy ΔH বন্ধন শক্তি দহন" },
+      { "from": 14, "to": 14, "date": "2026-11-06", "chapter": "Chapter 5 · Chemical Bond", "title": "Cation/anion, anode/cathode — NaCl ionic bond", "keywords": "chemical bond ionic cation anion anode cathode রাসায়নিক বন্ধন আয়ন" },
+      { "from": 15, "to": 15, "date": "2026-11-06", "chapter": "Chapter 7 · Chemical Reactions", "title": "Dissociation ZnSO4 / CuSO4", "keywords": "dissociation ionization ZnSO4 CuSO4 বিয়োজন আয়নীকরণ" },
+      { "from": 16, "to": 44, "date": "2026-11-24", "chapter": "Chapter 11 · Fossils / Organic", "title": "Organic set 1 — alkanes, alkenes, alkynes", "keywords": "organic hydrocarbon alkane alkene alkyne ethene ethyne benzene cycloalkane polymerisation alkyl radical জৈব যৌগ অ্যালকেন অ্যালকিন অ্যালকাইন" },
+      { "from": 45, "to": 72, "date": "2026-11-24", "chapter": "Chapter 11 · Fossils / Organic", "title": "Organic set 2 — alcohols, acids, esters", "keywords": "organic alcohol ethanol dehydration ethanoic acid vinegar ester fatty acid decarboxylation জৈব অ্যালকোহল ইথানল এসিড" },
+      { "from": 73, "to": 78, "date": "2026-11-25", "chapter": "Chapter 11 · Fossils / Organic", "title": "Ethyne/propene reactions, ethanoic acid, nylon", "keywords": "organic ethyne propene ethene HBr ethanoic acid nylon polymer জৈব" }
+    ],
+    "items": {}
+  }
+}

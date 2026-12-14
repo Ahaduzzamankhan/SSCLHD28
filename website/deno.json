@@ -1,0 +1,9 @@
+{
+  "nodeModulesDir": "auto",
+  "tasks": {
+    "prepare": "deno run -A scripts/prepare.mjs",
+    "dev": "deno run -A scripts/prepare.mjs && deno run -A npm:astro dev",
+    "build": "deno run -A scripts/prepare.mjs && deno run -A npm:astro build",
+    "preview": "deno run -A npm:astro preview"
+  }
+}

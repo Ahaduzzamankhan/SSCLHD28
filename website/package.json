@@ -1,0 +1,15 @@
+{
+  "name": "ssclhd28",
+  "version": "1.0.0",
+  "description": "SSCLHD28 — SSC Large Handnote Database 2028",
+  "type": "module",
+  "scripts": {
+    "prepare:notes": "node scripts/prepare.mjs",
+    "dev": "node scripts/prepare.mjs && astro dev",
+    "build": "node scripts/prepare.mjs && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^5.13.5"
+  }
+}
