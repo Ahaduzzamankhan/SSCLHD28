@@ -29,6 +29,11 @@ if (existsSync(metaPath)) {
 }
 
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
+// Optional sub-path prefix for GitHub Pages project sites (e.g. /SSCLHD28).
+const BASE =
+  (typeof Deno !== 'undefined' ? Deno.env.get('ASTRO_BASE') : undefined) ||
+  globalThis.process?.env?.ASTRO_BASE ||
+  '';
 const notes = [];
 
 for (const subject of SUBJECTS) {
@@ -75,7 +80,7 @@ for (const subject of SUBJECTS) {
       id: `${subject}-${n}`,
       subject,
       n,
-      file: `/${subject}/${file}`,
+      file: `${BASE}/${subject}/${file}`,
       date,
       chapter,
       title,
