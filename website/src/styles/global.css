@@ -1,146 +1,77 @@
-:root {
-  --bg: #070b16;
-  --panel: #0d1424;
-  --panel2: #111a30;
-  --ink: #eef2ff;
-  --muted: #9aa7c7;
-  --line: rgba(148, 163, 255, 0.16);
-  --physics: #38bdf8;
-  --chemistry: #a78bfa;
-  --accent: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc);
-  --radius: 18px;
-  font-family: ui-sans-system, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  color-scheme: dark;
+@import '@fontsource-variable/inter';
+@import './theme.css';
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+
 body {
   margin: 0;
-  background:
-    radial-gradient(900px 500px at 10% -5%, rgba(56,189,248,.22), transparent 60%),
-    radial-gradient(900px 600px at 95% 0%, rgba(167,139,250,.20), transparent 60%),
-    var(--bg);
+  font-family: 'Inter Variable', ui-sans-system, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
   color: var(--ink);
+  line-height: 1.55;
   min-height: 100vh;
+  transition: background-color 0.35s ease, color 0.35s ease;
 }
+
+/* Subtle atmospheric washes behind the glass (very low contrast, no neon). */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+body::before {
+  background:
+    radial-gradient(820px 520px at 12% -8%, var(--bg-wash-a), transparent 62%),
+    radial-gradient(760px 560px at 96% -4%, var(--bg-wash-b), transparent 60%);
+}
+body::after {
+  background:
+    radial-gradient(700px 500px at 50% 115%, var(--bg-wash-a), transparent 65%);
+  opacity: 0.7;
+}
+
+h1, h2, h3, h4 { line-height: 1.18; letter-spacing: -0.02em; margin: 0; }
+p { margin: 0; }
 a { color: inherit; }
-.wrap { width: min(1240px, 92vw); margin: 0 auto; }
+img { max-width: 100%; }
+button { font: inherit; }
 
-/* header / hero */
-.hero { padding: 56px 0 28px; text-align: center; }
-.brand {
-  display: inline-block;
-  font-size: clamp(2.6rem, 7vw, 4.6rem);
-  font-weight: 900;
-  letter-spacing: .02em;
-  line-height: 1;
-  background: var(--accent);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  margin: 0;
-}
-.fullname { font-size: clamp(1.05rem, 2.6vw, 1.5rem); font-weight: 700; color: var(--ink); margin: 10px 0 6px; letter-spacing: .04em; text-transform: uppercase; }
-.tagline { color: var(--muted); margin: 0 auto 26px; max-width: 640px; font-size: 1.02rem; }
-.stats { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 30px; }
-.stat {
-  background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 999px;
-  padding: 8px 18px; font-size: .92rem; color: var(--muted);
-}
-.stat b { color: var(--ink); font-size: 1.05rem; }
-.stat .dot-p { color: var(--physics); } .stat .dot-c { color: var(--chemistry); }
+.wrap { width: min(1180px, 92vw); margin-inline: auto; }
 
-/* search + filters */
-.toolbar {
-  position: sticky; top: 0; z-index: 20;
-  background: rgba(7,11,22,.86); backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--line);
-  padding: 14px 0;
+/* Glass primitive — shared by Astro markup and React islands. */
+.glass {
+  background: var(--surface);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  border-radius: 20px;
 }
-.toolbar-inner { display: flex; flex-direction: column; gap: 12px; }
-.searchrow { display: flex; gap: 10px; flex-wrap: wrap; }
-.searchbox { position: relative; flex: 1 1 320px; }
-.searchbox .icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 1.1rem; pointer-events: none; }
-#search {
-  width: 100%; padding: 15px 18px 15px 46px; font-size: 1.02rem;
-  border-radius: 999px; border: 1px solid var(--line);
-  background: var(--panel2); color: var(--ink); outline: none;
-}
-#search:focus { border-color: #818cf8; box-shadow: 0 0 0 4px rgba(129,140,248,.22); }
-#search::placeholder { color: #6b7899; }
-select#chapterFilter {
-  padding: 13px 16px; border-radius: 999px; border: 1px solid var(--line);
-  background: var(--panel2); color: var(--ink); font-size: .95rem; max-width: 280px;
-}
-.chips { display: flex; gap: 8px; flex-wrap: wrap; }
-.chip {
-  border: 1px solid var(--line); background: rgba(255,255,255,.04); color: var(--muted);
-  padding: 8px 18px; border-radius: 999px; cursor: pointer; font-size: .92rem; font-weight: 600;
-}
-.chip:hover { color: var(--ink); }
-.chip.active { background: var(--accent); color: #fff; border-color: transparent; }
-.resultline { color: var(--muted); font-size: .9rem; }
 
-/* grid */
-.grid {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 20px; padding: 28px 0 60px;
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
-.card {
-  background: linear-gradient(180deg, var(--panel2), var(--panel));
-  border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
-  cursor: pointer; transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
-  text-align: left; padding: 0; color: inherit; font: inherit;
-}
-.card:hover { transform: translateY(-4px); border-color: rgba(129,140,248,.55); box-shadow: 0 16px 40px rgba(0,0,0,.45); }
-.card[hidden] { display: none; }
-.thumb { aspect-ratio: 4 / 3; background: #fff; overflow: hidden; position: relative; }
-.thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
-.num {
-  position: absolute; top: 10px; left: 10px;
-  background: rgba(7,11,22,.82); color: #fff; font-weight: 800; font-size: .85rem;
-  padding: 4px 11px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25);
-}
-.badge {
-  position: absolute; top: 10px; right: 10px; font-size: .72rem; font-weight: 800;
-  letter-spacing: .06em; text-transform: uppercase; color: #06101f;
-  padding: 4px 10px; border-radius: 999px;
-}
-.badge.physics { background: var(--physics); } .badge.chemistry { background: var(--chemistry); }
-.meta { padding: 14px 16px 16px; }
-.meta h3 { margin: 0 0 6px; font-size: .98rem; line-height: 1.35; }
-.meta .sub { color: var(--physics); font-size: .82rem; font-weight: 700; }
-.meta .sub.chemistry { color: var(--chemistry); }
-.meta p { margin: 2px 0 0; color: var(--muted); font-size: .85rem; }
-.empty { text-align: center; color: var(--muted); padding: 70px 0; font-size: 1.05rem; }
-.empty[hidden] { display: none; }
 
-/* footer */
-footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--muted); font-size: .9rem; text-align: center; }
-footer b { color: var(--ink); }
+::selection { background: rgba(100, 116, 139, 0.35); }
 
-/* lightbox */
-.lightbox {
-  position: fixed; inset: 0; z-index: 50; display: none;
-  background: rgba(3,6,14,.92); backdrop-filter: blur(6px);
-}
-.lightbox.open { display: flex; flex-direction: column; }
-.lb-bar {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  padding: 14px 20px; color: var(--ink);
-}
-.lb-bar .lb-title { font-weight: 700; font-size: .98rem; }
-.lb-bar .lb-sub { color: var(--muted); font-size: .85rem; }
-.lb-btn {
-  background: rgba(255,255,255,.08); border: 1px solid var(--line); color: var(--ink);
-  width: 42px; height: 42px; border-radius: 50%; cursor: pointer; font-size: 1.15rem; flex: none;
-}
-.lb-btn:hover { background: rgba(255,255,255,.18); }
-.lb-stage { flex: 1; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 12px 18px; min-height: 0; }
-.lb-stage img { max-width: min(92vw, 980px); max-height: calc(100vh - 150px); object-fit: contain; border-radius: 10px; background: #fff; }
-.lb-nav { flex: none; }
-.lb-count { text-align: center; color: var(--muted); font-size: .85rem; padding-bottom: 14px; }
-@media (max-width: 620px) {
-  .grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
-  .lb-stage img { max-width: 88vw; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

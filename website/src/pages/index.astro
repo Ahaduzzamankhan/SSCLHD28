@@ -1,195 +1,86 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import NotesExplorer from '../components/NotesExplorer.tsx';
+import { ArrowRight, ArrowUpRight, BookOpen, GraduationCap, Layers, Search } from 'lucide-react';
 import notes from '../data/notes.json';
 
-const physics = notes.filter((n: any) => n.subject === 'physics');
-const chemistry = notes.filter((n: any) => n.subject === 'chemistry');
-const chapters = [...new Set(notes.map((n: any) => `${n.subject}|${n.chapter}`))].sort();
-const dates = notes.map((n: any) => n.date).sort();
+const physicsCount = notes.filter((n: any) => n.subject === 'physics').length;
+const chemistryCount = notes.filter((n: any) => n.subject === 'chemistry').length;
+const dates = notes.map((n: any) => n.date).filter((d: string) => d !== '—').sort();
+const floatA = notes.find((n: any) => n.id === 'chemistry-16') ?? notes[0];
+const floatB = notes.find((n: any) => n.id === 'physics-39') ?? notes[1];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
+
 <BaseLayout>
+  <Navbar />
+
   <header class="hero wrap">
-    <h1 class="brand">SSCLHD28</h1>
-    <p class="fullname">SSC Large Handnote Database 2028</p>
-    <p class="tagline">All Physics &amp; Chemistry handnotes for SSC 2028 — search by topic, chapter or date, then tap any page to view it full size.</p>
-    <div class="stats">
-      <span class="stat"><b>{notes.length}</b> notes</span>
-      <span class="stat"><span class="dot-p">●</span> Physics <b>{physics.length}</b></span>
-      <span class="stat"><span class="dot-c">●</span> Chemistry <b>{chemistry.length}</b></span>
-      <span class="stat"><b>{dates[0]}</b> → <b>{dates[dates.length - 1]}</b></span>
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow glass"><GraduationCap size={15} strokeWidth={1.8} aria-hidden="true" /> SSC 2028 · Handnote Database</span>
+        <h1 class="hero-title">SSCLHD28<br /><span class="accent">Large Handnote Database</span></h1>
+        <p class="hero-sub">
+          Every Physics and Chemistry handnote for SSC 2028, in one searchable collection —
+          organised by chapter and date, from the first sound problem in August to the
+          latest projectile set in December.
+        </p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#notes">Browse notes <ArrowRight size={17} strokeWidth={2} aria-hidden="true" /></a>
+          <a class="btn btn-glass" href="https://github.com/Ahaduzzamankhan/SSCLHD28" target="_blank" rel="noreferrer">
+            GitHub <ArrowUpRight size={17} strokeWidth={1.8} aria-hidden="true" />
+          </a>
+        </div>
+        <div class="hero-stats">
+          <span class="stat-pill glass"><b>{notes.length}</b> notes</span>
+          <span class="stat-pill glass"><span class="dot physics" aria-hidden="true"></span> Physics <b>{physicsCount}</b></span>
+          <span class="stat-pill glass"><span class="dot chemistry" aria-hidden="true"></span> Chemistry <b>{chemistryCount}</b></span>
+          <span class="stat-pill glass">{dates[0]} → {dates[dates.length - 1]}</span>
+        </div>
+      </div>
+
+      <div class="hero-floats" aria-hidden="true">
+        <figure class="float-card glass float-a">
+          <img src={floatA.file} alt="" loading="lazy" />
+          <figcaption>{floatA.chapter} <span>#{floatA.n}</span></figcaption>
+        </figure>
+        <figure class="float-card glass float-b">
+          <img src={floatB.file} alt="" loading="lazy" />
+          <figcaption>{floatB.chapter} <span>#{floatB.n}</span></figcaption>
+        </figure>
+      </div>
     </div>
   </header>
 
-  <div class="toolbar">
-    <div class="wrap toolbar-inner">
-      <div class="searchrow">
-        <div class="searchbox">
-          <span class="icon" aria-hidden="true">⌕</span>
-          <input id="search" type="search" placeholder="Search notes… e.g. motion, sound, তাপ, organic, chapter 11, 2026-11-24" autocomplete="off" aria-label="Search notes" />
-        </div>
-        <select id="chapterFilter" aria-label="Filter by chapter">
-          <option value="">All chapters</option>
-          {chapters.map((c: string) => {
-            const [subject, ...rest] = c.split('|');
-            const chapter = rest.join('|');
-            return <option value={c}>{subject === 'physics' ? 'Physics' : 'Chemistry'} — {chapter}</option>;
-          })}
-        </select>
-      </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
-        <div class="chips" role="tablist" aria-label="Subject">
-          <button class="chip active" data-subject="" type="button">All ({notes.length})</button>
-          <button class="chip" data-subject="physics" type="button">Physics ({physics.length})</button>
-          <button class="chip" data-subject="chemistry" type="button">Chemistry ({chemistry.length})</button>
-        </div>
-        <span class="resultline" id="resultLine"></span>
-      </div>
-    </div>
-  </div>
+  <section class="wrap features" aria-label="About the collection">
+    <article class="feature glass physics">
+      <span class="fic"><Search size={20} strokeWidth={1.8} aria-hidden="true" /></span>
+      <h3>Search everything</h3>
+      <p>Find any page by topic, chapter, date or keyword — in English or Bangla. Press <b>/</b> anywhere to search.</p>
+    </article>
+    <article class="feature glass chemistry">
+      <span class="fic"><Layers size={20} strokeWidth={1.8} aria-hidden="true" /></span>
+      <h3>Chapter by chapter</h3>
+      <p>Physics and Chemistry notes are numbered oldest to latest and grouped by NCTB chapter, so revision follows the book.</p>
+    </article>
+    <article class="feature glass">
+      <span class="fic"><BookOpen size={20} strokeWidth={1.8} aria-hidden="true" /></span>
+      <h3>Full-size viewer</h3>
+      <p>Tap any card to read the page full-size, step through notes with the arrow keys, or download the original photo.</p>
+    </article>
+  </section>
 
-  <main class="wrap">
-    <div class="grid" id="grid">
-      {notes.map((note: any) => (
-        <button
-          class="card"
-          type="button"
-          data-subject={note.subject}
-          data-chapter={`${note.subject}|${note.chapter}`}
-          data-search={`${note.keywords} ${note.title.toLowerCase()} ${note.subject} ${note.chapter.toLowerCase()} ${note.date}`}
-          data-file={note.file}
-          data-title={note.title}
-          data-meta={`${note.subject === 'physics' ? 'Physics' : 'Chemistry'} · ${note.chapter} · ${note.date} · Page ${note.n}`}
-        >
-          <span class="thumb">
-            <img src={note.file} alt={`${note.title} — page ${note.n}`} loading="lazy" />
-            <span class="num">#{note.n}</span>
-            <span class={`badge ${note.subject}`}>{note.subject}</span>
-          </span>
-          <span class="meta">
-            <span class={`sub ${note.subject}`}>{note.chapter}</span>
-            <h3>{note.title}</h3>
-            <p>{note.date} · Note {note.n}</p>
-          </span>
-        </button>
-      ))}
+  <main class="wrap section" id="notes">
+    <div class="section-head">
+      <div>
+        <h2>All notes</h2>
+        <p class="lede">Physics {physicsCount} · Chemistry {chemistryCount} — filter by subject or chapter, or search above.</p>
+      </div>
     </div>
-    <p class="empty" id="empty" hidden>No notes match your search. Try “motion”, “sound”, “organic” or a date like 2026-11-24.</p>
+    <NotesExplorer notes={notes} client:load />
   </main>
 
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Note viewer">
-    <div class="lb-bar">
-      <button class="lb-btn" id="lbClose" type="button" aria-label="Close">✕</button>
-      <div style="text-align:center;min-width:0;">
-        <div class="lb-title" id="lbTitle"></div>
-        <div class="lb-sub" id="lbMeta"></div>
-      </div>
-      <a class="lb-btn" id="lbDownload" href="#" download style="display:flex;align-items:center;justify-content:center;text-decoration:none;" aria-label="Download full page">↓</a>
-    </div>
-    <div class="lb-stage">
-      <button class="lb-btn lb-nav" id="lbPrev" type="button" aria-label="Previous note">‹</button>
-      <img id="lbImg" src="" alt="" />
-      <button class="lb-btn lb-nav" id="lbNext" type="button" aria-label="Next note">›</button>
-    </div>
-    <div class="lb-count" id="lbCount"></div>
-  </div>
-
-  <footer>
-    <div class="wrap"><b>SSCLHD28</b> · SSC Large Handnote Database 2028 — {notes.length} handnote pages, organised by chapter and date.</div>
-  </footer>
-
-  <script>
-    const cards = [...document.querySelectorAll<HTMLElement>('.card')];
-    const searchEl = document.getElementById('search') as HTMLInputElement;
-    const chapterEl = document.getElementById('chapterFilter') as HTMLSelectElement;
-    const resultLine = document.getElementById('resultLine')!;
-    const empty = document.getElementById('empty')!;
-    const chips = [...document.querySelectorAll<HTMLButtonElement>('.chip')];
-    let subject = '';
-
-    function visibleCards() { return cards.filter((c) => !c.hidden); }
-
-    function applyFilters() {
-      const q = searchEl.value.trim().toLowerCase();
-      const chapter = chapterEl.value;
-      let shown = 0;
-      for (const card of cards) {
-        const okSubject = !subject || card.dataset.subject === subject;
-        const okChapter = !chapter || card.dataset.chapter === chapter;
-        const okSearch = !q || (card.dataset.search || '').includes(q);
-        const show = okSubject && okChapter && okSearch;
-        card.hidden = !show;
-        if (show) shown++;
-      }
-      resultLine.textContent = `Showing ${shown} of ${cards.length} notes`;
-      empty.hidden = shown !== 0;
-    }
-
-    for (const chip of chips) {
-      chip.addEventListener('click', () => {
-        subject = chip.dataset.subject || '';
-        chips.forEach((c) => c.classList.toggle('active', c === chip));
-        applyFilters();
-      });
-    }
-    searchEl.addEventListener('input', applyFilters);
-    chapterEl.addEventListener('change', applyFilters);
-
-    // Lightbox
-    const lightbox = document.getElementById('lightbox')!;
-    const lbImg = document.getElementById('lbImg') as HTMLImageElement;
-    const lbTitle = document.getElementById('lbTitle')!;
-    const lbMeta = document.getElementById('lbMeta')!;
-    const lbCount = document.getElementById('lbCount')!;
-    const lbDownload = document.getElementById('lbDownload') as HTMLAnchorElement;
-    let current = 0;
-
-    function show(index: number) {
-      const list = visibleCards();
-      if (!list.length) return;
-      current = (index + list.length) % list.length;
-      const card = list[current];
-      lbImg.src = card.dataset.file || '';
-      lbImg.alt = card.dataset.title || '';
-      lbTitle.textContent = card.dataset.title || '';
-      lbMeta.textContent = card.dataset.meta || '';
-      lbDownload.href = card.dataset.file || '#';
-      lbCount.textContent = `${current + 1} / ${list.length}`;
-    }
-    function open(card: HTMLElement) {
-      lightbox.classList.add('open');
-      document.body.style.overflow = 'hidden';
-      show(visibleCards().indexOf(card));
-    }
-    function close() {
-      lightbox.classList.remove('open');
-      document.body.style.overflow = '';
-    }
-    for (const card of cards) card.addEventListener('click', () => open(card));
-    document.getElementById('lbClose')!.addEventListener('click', close);
-    document.getElementById('lbPrev')!.addEventListener('click', () => show(current - 1));
-    document.getElementById('lbNext')!.addEventListener('click', () => show(current + 1));
-    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) close(); });
-    document.addEventListener('keydown', (e) => {
-      if (lightbox.classList.contains('open')) {
-        if (e.key === 'Escape') close();
-        if (e.key === 'ArrowLeft') show(current - 1);
-        if (e.key === 'ArrowRight') show(current + 1);
-      } else if (e.key === '/' && document.activeElement !== searchEl && !(document.activeElement instanceof HTMLSelectElement)) {
-        e.preventDefault();
-        searchEl.focus();
-      }
-    });
-
-    // Deep link: ?q=motion&subject=physics
-    const params = new URLSearchParams(location.search);
-    const q = params.get('q');
-    if (q) searchEl.value = q;
-    const subj = params.get('subject');
-    if (subj === 'physics' || subj === 'chemistry') {
-      subject = subj;
-      chips.forEach((c) => c.classList.toggle('active', c.dataset.subject === subj));
-    }
-    applyFilters();
-  </script>
+  <Footer />
 </BaseLayout>

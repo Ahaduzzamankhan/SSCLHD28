@@ -1,0 +1,32 @@
+---
+import { BookOpen } from 'lucide-react';
+import ThemeToggle from './ThemeToggle.tsx';
+import MobileMenu from './MobileMenu.tsx';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isHome = pathname === base || pathname === `${base}/` || pathname === '/';
+const isAbout = pathname.endsWith('/about');
+const homeHref = `${base}/`;
+const notesHref = `${base}/#notes`;
+const aboutHref = `${base}/about`;
+---
+
+<div class="navwrap">
+  <nav class="navbar glass" aria-label="Primary">
+    <a class="brand" href={homeHref} aria-label="SSCLHD28 home">
+      <span class="brandmark"><BookOpen size={17} strokeWidth={2} aria-hidden="true" /></span>
+      SSCLHD28
+    </a>
+    <div class="navlinks">
+      <a class={`navlink${isHome ? ' active' : ''}`} href={homeHref} aria-current={isHome ? 'page' : undefined}>Home</a>
+      <a class="navlink" href={notesHref}>Notes</a>
+      <a class={`navlink${isAbout ? ' active' : ''}`} href={aboutHref} aria-current={isAbout ? 'page' : undefined}>About</a>
+      <a class="navlink" href="https://github.com/Ahaduzzamankhan/SSCLHD28" target="_blank" rel="noreferrer">GitHub</a>
+    </div>
+    <div class="navactions">
+      <ThemeToggle client:load />
+      <MobileMenu client:load />
+    </div>
+  </nav>
+</div>

@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import notes from '../data/notes.json';
+
+const physicsCount = notes.filter((n: any) => n.subject === 'physics').length;
+const chemistryCount = notes.filter((n: any) => n.subject === 'chemistry').length;
+---
+
+<BaseLayout title="About — SSCLHD28 · SSC Large Handnote Database 2028">
+  <Navbar />
+
+  <main class="wrap">
+    <div class="page-head">
+      <h1>About SSCLHD28</h1>
+      <p>
+        SSCLHD28 is the SSC Large Handnote Database 2028 — a searchable collection of
+        {notes.length} Physics ({physicsCount}) and Chemistry ({chemistryCount}) handnote
+        pages collected from the PHYSICS &amp; CHEMISTRY ACHIEVERS group chat.
+      </p>
+    </div>
+
+    <div class="stack">
+      <section class="glass">
+        <h2>How the notes are organised</h2>
+        <p>
+          Photos live in <code>physics/</code> and <code>chemistry/</code>, named by serial
+          number — <code>1</code> is the oldest page, higher numbers are newer. The index
+          (date, chapter, title, search keywords) comes from <code>notes-meta.json</code>;
+          pages are grouped by NCTB chapter:
+        </p>
+        <ul>
+          <li><b>Physics</b> — Ch 1 Quantities, Ch 2 Motion, Ch 6 Heat, Ch 7 Waves &amp; Sound, Ch 10 Static Electricity, Ch 11 Current Electricity</li>
+          <li><b>Chemistry</b> — Ch 5 Chemical Bond, Ch 6 Mole Concept, Ch 7 Chemical Reactions, Ch 8 Chemistry &amp; Energy, Ch 9 Acid–Base, Ch 11 Fossils / Organic</li>
+        </ul>
+      </section>
+
+      <section class="glass">
+        <h2>Adding new notes — no code edits</h2>
+        <p>Drop a photo in with the next serial number, optionally add its metadata, rebuild:</p>
+        <pre><code>{`physics/45.jpg        ← new photo, next serial number
+chemistry/79.png
+
+# optional: in notes-meta.json add a range or a single entry
+{ "from": 45, "to": 45, "date": "2026-12-20",
+  "chapter": "Chapter 2 · Motion",
+  "title": "Projectile problems set 2",
+  "keywords": "projectile motion গতি" }
+
+deno task build     # auto-indexes the photo (scripts/prepare.mjs)
+git push            # GitHub Pages redeploys automatically`}</code></pre>
+        <p style="margin-top:12px">
+          Photos without metadata still appear, labelled by subject and serial number.
+        </p>
+      </section>
+
+      <section class="glass">
+        <h2>Built with</h2>
+        <p>
+          Astro (static-first) · React islands for search, theme and menus · TypeScript ·
+          Lucide icons · Framer Motion · Inter · Deno tasks for local builds ·
+          GitHub Pages and Vercel ready (<code>vercel.json</code> included).
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <Footer />
+</BaseLayout>

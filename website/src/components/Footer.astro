@@ -1,0 +1,26 @@
+---
+import { ArrowUpRight, BookOpen } from 'lucide-react';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <a class="brand" href={`${base}/`} aria-label="SSCLHD28 home">
+        <span class="brandmark"><BookOpen size={17} strokeWidth={2} aria-hidden="true" /></span>
+        SSCLHD28
+      </a>
+      <nav aria-label="Footer">
+        <a href={`${base}/`}>Home</a>
+        <a href={`${base}/#notes`}>Notes</a>
+        <a href={`${base}/about`}>About</a>
+        <a href="https://github.com/Ahaduzzamankhan/SSCLHD28" target="_blank" rel="noreferrer">
+          GitHub <ArrowUpRight size={15} strokeWidth={1.8} aria-hidden="true" />
+        </a>
+      </nav>
+    </div>
+    <small>© {year} SSCLHD28 · SSC Large Handnote Database 2028 — Physics &amp; Chemistry handnotes, organised by chapter and date.</small>
+  </div>
+</footer>

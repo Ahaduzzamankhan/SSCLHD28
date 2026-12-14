@@ -29,8 +29,12 @@ Or double-click **`start-dev.bat`** / **`build.bat`** (Windows launchers).
   per-file `items`); photos without metadata get default labels. **To add
   notes: drop a numbered photo in `physics/` or `chemistry/`, optionally add
   a meta entry, rebuild — no code edits.**
-- `src/pages/index.astro` — search box, subject/chapter filters, notes grid,
-  and a full-size lightbox viewer (‹ › keys, Esc to close, `/` to search).
+- `src/pages/index.astro` + `src/components/NotesExplorer.tsx` (React island) —
+  frosted-glass UI (Astro + React + TypeScript + Lucide + Framer Motion, Inter):
+  floating glass nav, light/dark theme toggle, search box, subject/chapter
+  filters, notes grid, and a full-size lightbox viewer (arrow keys, Esc to
+  close, `/` to search). Static content stays in Astro; only search, theme,
+  mobile menu and the viewer hydrate.
 - Search supports English and Bangla keywords (e.g. `motion`, `গতি`,
   `organic`, `chapter 11`, `2026-11-24`), plus subject filter chips.
   Deep link example: `/?q=organic&subject=chemistry`

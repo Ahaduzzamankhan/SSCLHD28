@@ -1,19 +1,35 @@
 ---
+import '../styles/global.css';
+import '../styles/components.css';
+
 interface Props {
   title?: string;
   description?: string;
 }
-const { title = 'SSCLHD28 — SSC Large Handnote Database 2028', description = 'Search and view SSC 2028 Physics and Chemistry handnotes. 122 handwritten note pages, organised by chapter and date.' } = Astro.props;
+const {
+  title = 'SSCLHD28 — SSC Large Handnote Database 2028',
+  description = 'Search and view SSC 2028 Physics and Chemistry handnotes. 122 handwritten note pages, organised by chapter and date.',
+} = Astro.props;
 const favicon = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/favicon.svg`;
 ---
+
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href={favicon} />
     <title>{title}</title>
+    <script is:inline>
+      try {
+        var t = localStorage.getItem('ssclhd28-theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    </script>
   </head>
   <body>
     <slot />
